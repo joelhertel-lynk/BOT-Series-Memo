@@ -2,6 +2,7 @@
 
     python main.py            # sincroniza y arranca el bot
     python main.py --sync     # solo sincroniza Drive -> Files API y termina
+    python main.py --fill-sheet [--force]   # extrae los datos de cada SM a la Google Sheet
 """
 import logging
 import sys
@@ -39,6 +40,15 @@ def main() -> None:
     catalog.sync(settings.drive_folder_id, settings.drive_recursive)
 
     if "--sync" in sys.argv:
+        return
+    if "--fill-sheet" in sys.argv:
+        from bot.extract import SheetWriter, fill_sheet
+
+        if not settings.output_sheet_id:
+            sys.exit("Falta OUTPUT_SHEET_ID en el .env")
+        writer = SheetWriter(settings.google_credentials, settings.output_sheet_id, settings.output_sheet_tab)
+        fill_sheet(catalog, client, settings.claude_model, writer,
+                   settings.extraction_cache_path, force="--force" in sys.argv)
         return
 
     threading.Thread(target=periodic_sync, args=(catalog,), daemon=True).start()

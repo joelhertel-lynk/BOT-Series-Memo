@@ -113,6 +113,15 @@ class Catalog:
         with self._lock:
             return sorted(self._entries.values(), key=lambda e: (e.series or e.name))
 
+    def unique_by_series(self) -> list[Entry]:
+        """Un SM por serie/ISIN (si hay duplicados en subcarpetas, el más reciente)."""
+        best: dict[str, Entry] = {}
+        for e in self.all():
+            key = f"{e.series}|{e.isin}" if (e.series or e.isin) else e.drive_id
+            if key not in best or e.modified_time > best[key].modified_time:
+                best[key] = e
+        return sorted(best.values(), key=lambda e: (e.series or e.name))
+
     def find_in_text(self, text: str) -> list[Entry]:
         """Devuelve los SM mencionados en el texto (por código de serie o ISIN)."""
         upper = text.upper()
