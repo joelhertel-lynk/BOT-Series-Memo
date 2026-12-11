@@ -35,7 +35,7 @@ function order(o) {
   const r = ORDERS_H.map(() => '');
   const set = (k, v) => { r[ORDERS_H.indexOf(k)] = v; };
   set('Order ID', o.id); set('Trade ID', o.trade); set('ISIN', o.isin); set('Quantity of Notes', o.qty);
-  set('Status', o.status || 'Settled'); set('Sub-account', o.sub);
+  set('Status', o.status || 'Confirmed'); set('Sub-account', o.sub);
   set('Placement Fee ($)', o.fee === undefined ? 0 : o.fee);
   set('Informational Fee (%)', o.pct === undefined ? '' : o.pct);
   set('Extra Fields', o.extra);
@@ -53,6 +53,7 @@ function scenario(name) {
     O.push(order({ id: 'o1', trade: 't1', isin: 'XS3410066198', qty: 97000, sub: 'TEST00001', extra: xf('1', 'Solicited', 'X-ETN') }));
     O.push(order({ id: 'o2', trade: 't2', isin: 'XS3376343037', qty: 26000, sub: 'TEST00002', extra: xf('1', 'Solicited', 'X-ETNIAS') }));
     O.push(order({ id: 'o3', trade: 't2', isin: 'XS3376343037', qty: 26000, sub: 'TEST00003', extra: xf('1', 'Solicited', 'X-ETNIAS') }));
+    O.push(order({ id: 's1', trade: 'x1', isin: 'XS2564083413', qty: -10000, sub: 'TEST00009', status: 'Settled', extra: xf('1', 'Solicited', 'X-ETN') }));
     O.push(order({ id: 'o4', trade: 'n1', isin: 'XS3410066198', qty: 205000, sub: 'TEST00004', status: 'Pending', pct: 0.5, extra: xf('2', 'Solicited', 'X-ETN') }));
   }
   if (name === 'fees') { // comisiones % y $, redención y errores

@@ -4,8 +4,7 @@
  * Fuente: Ledger original, tabs "Trades" y "Orders".
  *  - Semana: lunes a viernes (America/New_York) por Trade Date (TD) del Trades.
  *  - Trades: Broker = Insigneo (excluye internos tipo "BNYM LSxxx"), no Cancelled.
- *  - Orders: Confirmed o Settled (una orden ya liquidada sigue siendo reportable),
- *            join exacto por Trade ID, sin duplicados de Order ID.
+ *  - Orders: solo Confirmed, join exacto por Trade ID, sin duplicados de Order ID.
  *  - Filas: primero TODAS las de Trade (una por trade), después TODAS las de Order (una por orden).
  *      Suscripción (LYNK SELL):  Trade B / Order S      Redención (LYNK BUY): Trade S / Order B
  *  - Amt (M) = ABS(nominal) / 1.000, entero.
@@ -38,7 +37,7 @@ const CFG = {
   FILE_PREFIX: 'Insigneo_Trades_to_Deliver_',
   WEEK_TZ: 'America/New_York',
   BROKER: 'Insigneo',
-  ORDER_STATUSES: ['confirmed', 'settled'],
+  ORDER_STATUSES: ['confirmed'],
   ACCOUNT_LYNK: 'LYNKDVPA',
   IAS_ISINS: ['XS3376343037', 'XS3377444438'],
   ACCOUNT_SUFFIX: { '1': '1', 'cash': '1', '2': '2', 'margin': '2' },
@@ -170,7 +169,7 @@ function updateWeek(refDate) {
     const tag = t.isin + ' (' + t.td + ')';
     const skippedTxt = t.skipped.length ? ' · no incluidas: ' + t.skipped.join(', ') : '';
     if (t.orders.length === 0) {
-      exceptions.push(tag + ': trade sin órdenes Confirmed/Settled en Orders' + skippedTxt);
+      exceptions.push(tag + ': trade sin órdenes Confirmed en Orders' + skippedTxt);
       return;
     }
     const tradeBS = t.subscription ? 'B' : 'S';

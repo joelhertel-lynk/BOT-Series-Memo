@@ -38,7 +38,7 @@ Sheet: [Insigneo Trade File](https://docs.google.com/spreadsheets/d/1KNxAtyeJ8Lc
 Basadas en el rulebook de Capital Markets (skill `insigneo-trades-output`).
 
 - **Trades**: Broker = Insigneo, TD en la semana, no Cancelled.
-- **Orders**: estado **Confirmed o Settled**, join exacto por Trade ID.
+- **Orders**: solo **Confirmed**, join exacto por Trade ID.
 - **Comisión de la orden**: `Informational Fee (%)` → `Price = ROUND(limpio × (1 + p/100), 3)`;
   `Placement Fee ($)` → `Price = ROUND(limpio + C / N × 100, 3)`; `TC1 Rate = Price − limpio`.
   Ambas > 0, o ambas vacías → bloquea.
@@ -53,5 +53,5 @@ TZ=America/New_York node test/code.test.js /tmp
 node test/xls_writer.test.js /tmp/test.xls
 ```
 
-`code.test.js` reproduce la semana del 12/07/2026 y verifica que el resultado coincide con el archivo
-enviado a Insigneo el 12/08; además prueba comisiones %, $ fijo, redenciones y bloqueos.
+`code.test.js` reproduce la semana del 12/07/2026 (con órdenes Confirmed) y verifica que el resultado coincide
+con el archivo enviado a Insigneo el 12/08; además prueba comisiones %, $ fijo, redenciones y bloqueos.
